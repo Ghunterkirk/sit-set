@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="Assets/cssstyle/contact.css" >
+
+<title>Contact Us - Sit&Set</title>
+
+<!-- ICONS -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        <img src="Assets/Images/sit&set.jpeg" alt="Sit&Set Logo">
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="Sit&set.html">Reservation</a></li>
+            <li><a href="Sit&Setabout.html">About</a></li>
+            <li><a href="sit&setcontact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+</header>
+
+<section class="contact-section">
+
+    <h1>CONTACT US</h1>
+
+    <div class="contact-container">
+
+        <!-- FACEBOOK -->
+        <div class="contact-card">
+            <i class="fa-brands fa-square-facebook"></i>
+            <span>Sit & Set</span>
+        </div>
+
+        <!-- PHONE -->
+        <div class="contact-card">
+            <i class="fa-solid fa-phone"></i>
+            <span>0915 163 1797</span>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    Sit&Set &nbsp; Where Every Celebration Begins.
+</footer>
+
+<script>
+
+// Smooth hover animation
+const cards = document.querySelectorAll('.contact-card');
+
+cards.forEach(card => {
+
+    card.addEventListener('mouseenter', () => {
+        card.style.transition = 'all .4s ease';
+    });
+
+});
+
+</script>
+
+</body>
+</html>
