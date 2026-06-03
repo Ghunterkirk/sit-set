@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="Assets/cssstyle/reserve_now.css" >
+
+<title>Sit&Set - Reservation</title>
+</head>
+
+
+<body>
+
+<header>
+   <h5 class="title">Reservation Form</h5> 
+
+      <div class="header-left">
+
+        <button class="back-btn"
+         onclick="goHome()">
+            ← Back
+        </button>
+
+    </div>
+
+   
+
+</header>
+
+<div class="container">
+
+   <div class="form-box">
+     <h2>Customer Information</h2>
+           <div class="grid">
+           <div class="form-group">
+           <label>Full Name</label>
+     <input type="text" id="name">   
+</div>
+
+<div class="form-group">
+      <label>Phone Number</label>
+      <input type="text" id="phone">
+</div>
+
+<div class="form-group">
+     <label>Address / Landmark</label>
+         <input type="text" id="address">
+</div>
+
+<div class="form-group">
+     <label>Event Venue</label>
+         <input type="text" id="venue">
+</div>
+
+</div>
+
+<h2>Reservation Schedule</h2>
+
+<div class="grid">
+
+     <div class="form-group">
+          <label>Select Date</label>
+           <input type="date" id="date">
+     </div>
+
+     <div class="form-group">
+          <label>Delivery Time</label>
+             <input type="time" id="startTime">
+     </div>
+
+
+</div>
+
+<div class="schedule-box">
+         <h3>Unavailable Schedule</h3>
+             <div id="scheduleList"></div>
+</div>
+
+<h2>Items</h2>
+
+<div class="grid">
+
+    <div class="item-box">
+                <h3>Monoblock Chair - ₱15</h3>
+                <input type="number" min="0" id="chairs" value="0">
+                        <p class="stock">Stock: <span id="chairStock">48</span></p>
+
+            <div class="checkbox-group">
+                    <label>
+                        <input type="checkbox" id="seatCover">
+                            Seat Cover (+₱12 each)
+                    </label>
+            </div>
+                </div>
+
+                    <div class="item-box">
+                            <h3>Foldable Table - ₱160</h3>
+                                <input type="number" min="0" id="tables" value="0">
+                                    <p class="stock">Stock: <span id="tableStock">4</span></p>
+
+                                    <div class="checkbox-group">
+                                        <label>
+                                            <input type="checkbox" id="tableCover">
+                                            Table Cover (+₱25 each)
+                                        </label>
+                        </div>
+                                    </div>
+
+                                        <div class="item-box">
+                                            <h3>Canopy Tent - ₱599</h3>
+                                                <input type="number" min="0" id="tent" value="0">
+                                                <p class="stock">Stock: <span id="tentStock">1</span></p>
+                                        </div>
+
+                        </div>
+
+                            <div class="total-box">
+                                <h2>Total Amount</h2>
+                                    <h1>₱ <span id="total">0</span></h1>
+                            </div>
+
+             <button id="reserveBtn">
+                  Reserve Now
+             </button>
+
+
+          <!-- PAYMENT MODAL -->
+
+<div class="modal" id="paymentModal">
+
+    <div class="modal-content">
+
+        <!-- EXIT BUTTON -->
+        <span class="close-btn" id="closeModal">
+            x
+        </span>
+
+        <!-- LEFT -->
+        <div class="modal-left">
+
+            <h2>Scan QR Code</h2>
+
+            <img src="Assets/Images/qr.jpeg"
+            class="qr-image"
+            alt="QR Code">
+
+            <p>
+                Scan the QR code and
+                upload your payment receipt.
+            </p>
+
+        </div>
+
+        <!-- RIGHT -->
+        <div class="modal-right">
+
+            <h3>Upload Receipt</h3>
+
+            <div class="upload-box">
+
+                <input
+                type="file"
+                id="receiptUpload"
+                accept="image/*">
+
+                <p id="fileName"></p>
+
+            </div>
+
+            <div class="summary-box">
+
+                <h3>Reservation Summary</h3>
+
+                <div id="summary"></div>
+
+            </div>
+
+            <button id="confirmBtn">
+                Confirm Reservation
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+</div>
+
+    </div>
+ </div>
+
+<script src="Assets/js/reserve_now.js"></script>
+
+</body>
+</html>

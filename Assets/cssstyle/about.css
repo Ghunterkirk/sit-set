@@ -1,0 +1,173 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background:#F9F0E2;
+    overflow-x:hidden;
+}
+
+/* HEADER */
+header{
+    background:#692D2D;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 60px;
+}
+
+.logo img{
+    width:70px;
+    background:white;
+    border-radius:15px;
+    padding:5px;
+}
+
+nav ul{
+    display:flex;
+    gap:60px;
+    list-style:none;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    font-size:15px;
+    transition:0.3s ease;
+}
+
+nav ul li a:hover{
+    opacity:.8;
+}
+
+/* ABOUT SECTION */
+
+.about{
+    padding:70px 80px;
+    text-align:center;
+}
+
+.about h1{
+    font-size:70px;
+    font-weight:bold;
+    margin-bottom:15px;
+
+    animation: fadeDown 1s ease;
+}
+
+.about-text{
+    max-width:950px;
+    margin:auto;
+    font-size:17px;
+    color:#2f2f2f;
+    line-height:1.2;
+
+    animation: fadeUp 1.2s ease;
+}
+
+/* CARDS */
+
+.items-container{
+    margin-top:90px;
+    display:flex;
+    justify-content:center;
+    gap:90px;
+    flex-wrap:wrap;
+}
+
+.item-card{
+    width:260px;
+    height:230px;
+    background:#E8DCC8;
+    border-radius:35px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+    transition:0.45s ease;
+    position:relative;
+}
+
+/* WHITE GLOW EFFECT */
+.item-card:hover{
+    background:white;
+    box-shadow:
+    0 0 25px rgba(255,255,255,.9),
+    0 0 45px rgba(255,255,255,.7);
+
+    transform:translateY(-8px);
+}
+
+/* IMAGE HOVER */
+.item-card img{
+    width:180px;
+    transition:0.45s ease;
+}
+
+.item-card:hover img{
+    transform:scale(1.18) translateY(-10px);
+}
+
+/* Different image sizing */
+.table-img{
+    width:220px !important;
+}
+
+.tent-img{
+    width:210px !important;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeDown{
+    from{
+        opacity:0;
+        transform:translateY(-40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+
+    header{
+        padding:20px;
+        flex-direction:column;
+        gap:20px;
+    }
+
+    nav ul{
+        gap:25px;
+    }
+
+    .about h1{
+        font-size:50px;
+    }
+
+    .items-container{
+        gap:35px;
+    }
+
+    .item-card{
+        width:220px;
+        height:210px;
+    }
+}
