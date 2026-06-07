@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sit&Set Dashboard</title>
+  <link rel="stylesheet" href="Assets/cssstyle/Dasb.css">
+
+</head>
+<body>
+
+<div class="app">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">Sit&Set</div>
+    <ul class="sidebar-menu">
+      <li class="active">Dashboard</li>
+      <li>Payments</li>
+      <li>Customer Management</li>
+      <li>Item Management</li>
+      <li>Reservation Management</li>
+    </ul>
+    <div class="sidebar-footer">Settings</div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <div class="main-header">
+      <h1>Dashboard</h1>
+      <div class="avatar">U</div>
+    </div>
+
+    <div class="cards">
+      <div class="card" data-key="totalReservations">
+        <div class="card-title">Total Reservation</div>
+      </div>
+
+      <div class="card" data-key="pendingReservations">
+        <div class="card-title">Pending Reservation</div>
+      </div>
+
+      <div class="card" data-key="totalCustomers">
+        <div class="card-title">Total customer</div>
+      </div>
+
+      <div class="card" data-key="totalItems">
+        <div class="card-title">Total Items</div>
+      </div>
+
+      <div class="card" data-key="revenueSummary">
+        <div class="card-title">Revenue Summary</div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Modal -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-header">
+      <h2 id="modalTitle">Title</h2>
+      <button class="modal-close" id="modalCloseBtn">&times;</button>
+    </div>
+    <div class="modal-body" id="modalBody">
+      <p>Content</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" id="modalOkBtn">OK</button>
+    </div>
+  </div>
+</div>
+
+<script src="Assets/js/Dashb.js"></script>
+</body>
+</html>

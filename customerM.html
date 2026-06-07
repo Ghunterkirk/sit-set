@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sit&Set - Customer Management</title>
+  <link rel="stylesheet" href="Assets/cssstyle/Customer.css" >
+</head>
+<body>
+<div class="app">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">Sit&Set</div>
+    <ul class="sidebar-menu">
+      <li>Dashboard</li>
+      <li>Payments</li>
+      <li class="active">Customer Management</li>
+      <li>Item Management</li>
+      <li>Reservation Management</li>
+    </ul>
+    <div class="sidebar-footer">Settings</div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <div class="main-header">
+      <h1>Customer Management</h1>
+      <div class="avatar">U</div>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <label for="searchInput">Search customer:</label>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Name or contact info..."
+        />
+      </div>
+      <!-- Example extra action if you want later (export, etc.) -->
+      <!-- <button class="btn btn-primary">Export Customers</button> -->
+    </div>
+
+    <div class="table-wrapper">
+      <table id="customerTable">
+        <thead>
+        <tr>
+          <th>Customer</th>
+          <th>Contact</th>
+          <th>Total Bookings</th>
+          <th>Last Reservation</th>
+          <th>Notes</th>
+        </tr>
+        </thead>
+        <tbody id="customerBody">
+        <!-- Filled by JS -->
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<script src="Assets/js/customer.js"></script>
+</body>
+</html>

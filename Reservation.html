@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sit&Set - Reservation Management</title>
+   <link rel="stylesheet" href="Assets/cssstyle/Reservation.css">
+</head>
+<body>
+<div class="app">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">Sit&Set</div>
+    <ul class="sidebar-menu">
+      <li><a href="DashB.html">Dashboard</a></li>
+      <li>Payments</li>
+      <li><a href="customerM.html">Customer Management</a></li>
+      <li><a href="Item management.html">Item Management</a></li>
+      <li class="active">Reservation Management</li>
+    </ul>
+    <div class="sidebar-footer">Settings</div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <div class="main-header">
+      <h1>Reservation Management</h1>
+      <div class="avatar">U</div>
+    </div>
+
+    <div class="toolbar">
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="pending">Pending</button>
+        <button class="filter-btn" data-filter="cancelled">Cancelled</button>
+        <button class="filter-btn" data-filter="completed">Completed</button>
+      </div>
+
+      <button class="btn btn-primary" id="printCompletedBtn">
+        Print Completed List
+      </button>
+    </div>
+
+    <div class="table-wrapper">
+      <table id="reservationTable">
+        <thead>
+        <tr>
+          <th>Customer</th>
+          <th>Contact</th>
+          <th>Date &amp; Time</th>
+          <th>Guests</th>
+          <th>Notes</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody id="reservationBody">
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<!-- table line -->
+<div id="printArea" style="display:none;">
+  <h2>Completed Reservations</h2>
+  <table style="width:100%; border-collapse: collapse; font-size:13px;">
+    <thead>
+    <tr>
+      <th style="border-bottom:1px solid #000; text-align:left; padding:6px 4px;">Customer</th>
+      <th style="border-bottom:1px solid #000; text-align:left; padding:6px 4px;">Contact</th>
+      <th style="border-bottom:1px solid #000; text-align:left; padding:6px 4px;">Date &amp; Time</th>
+      <th style="border-bottom:1px solid #000; text-align:left; padding:6px 4px;">Guests</th>
+      <th style="border-bottom:1px solid #000; text-align:left; padding:6px 4px;">Notes</th>
+    </tr>
+    </thead>
+    <tbody id="printBody">
+    </tbody>
+  </table>
+</div>
+
+<!-- Reschedule Modal -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-header">
+      <h2>Reschedule Reservation</h2>
+      <button class="modal-close" id="modalCloseBtn">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p id="modalCustomer"></p>
+      <label for="newDate">New Date</label>
+      <input type="date" id="newDate">
+      <label for="newTime">New Time</label>
+      <input type="time" id="newTime">
+    </div>
+    <div class="modal-footer">
+      <button class="btn" id="modalCancelBtn">Cancel</button>
+      <button class="btn btn-primary" id="modalSaveBtn">Save</button>
+    </div>
+  </div>
+</div>
+
+<script src="Assets/js/Reservation.js"></script>
+</body>
+</html>
