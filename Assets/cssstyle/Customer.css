@@ -18,7 +18,7 @@
     /* Sidebar */
     .sidebar {
       width: 220px;
-      background-color: #5a1616;
+      background-color: #6B0F0F;
       color: #fff;
       display: flex;
       flex-direction: column;
@@ -37,7 +37,7 @@
     }
 
     .sidebar-menu li {
-      padding: 14px 24px;
+      padding: 18px 25px;
       cursor: pointer;
       transition: background 0.2s;
     }
@@ -45,6 +45,11 @@
     .sidebar-menu li.active,
     .sidebar-menu li:hover {
       background-color: #7a2525;
+    }
+
+    .sidebar-menu a{
+      color: whitesmoke;
+      text-decoration: none;
     }
 
     .sidebar-footer {

@@ -1,289 +1,238 @@
-// STOCK
-let stock = {
-    chairs:48,
-    tables:4,
-    tent:1
-};
+/* ---------- ITEM TOTAL ---------- */
+const totalAmountEl = document.getElementById('totalAmount');
 
-// SAMPLE RESERVED TIMES
-let reservations = [
-{
-date:"2026-06-10",
-start:"08:00",
-end:"13:00"
+function recalcTotal(){
+    let total = 0;
+    document.querySelectorAll('.item-card').forEach(card=>{
+        const price = parseFloat(card.dataset.price);
+        const qty = parseInt(card.querySelector('.qty-input').value || '0',10);
+        total += price * qty;
+    });
+    totalAmountEl.textContent = '₱' + total;
 }
+document.querySelectorAll('.qty-input').forEach(inp=>{
+    inp.addEventListener('input',()=>{
+        if(+inp.value < 0) inp.value = 0;
+        recalcTotal();
+    });
+});
+recalcTotal();
+
+/* ---------- HELPERS FOR VALIDATION ---------- */
+const infoInputs = [
+    document.getElementById('fullName'),
+    document.getElementById('phone'),
+    document.getElementById('address'),
+    document.getElementById('venue')
 ];
 
-// DOM
-const chairs = document.getElementById("chairs");
-const tables = document.getElementById("tables");
-const tent = document.getElementById("tent");
-
-const seatCover = document.getElementById("seatCover");
-const tableCover = document.getElementById("tableCover");
-
-const total = document.getElementById("total");
-
-const chairStock = document.getElementById("chairStock");
-const tableStock = document.getElementById("tableStock");
-const tentStock = document.getElementById("tentStock");
-
-const reserveBtn = document.getElementById("reserveBtn");
-
-const dateInput = document.getElementById("date");
-const scheduleList = document.getElementById("scheduleList");
-
-// TOTAL CALCULATION
-function calculateTotal(){
-
-let chairQty = parseInt(chairs.value) || 0;
-let tableQty = parseInt(tables.value) || 0;
-let tentQty = parseInt(tent.value) || 0;
-
-let totalPrice = 0;
-
-totalPrice += chairQty * 15;
-totalPrice += tableQty * 160;
-totalPrice += tentQty * 599;
-
-if(seatCover.checked){
-totalPrice += chairQty * 12;
+function allInfoFilled(){
+    return infoInputs.every(i=>i.value.trim() !== '');
+}
+function hasSelectedDate(){
+    return selectedDates.size > 0;
+}
+function hasItems(){
+    let any = false;
+    document.querySelectorAll('.qty-input').forEach(inp=>{
+        if(parseInt(inp.value || '0',10) > 0) any = true;
+    });
+    return any;
 }
 
-if(tableCover.checked){
-totalPrice += tableQty * 25;
-}
-
-total.innerText = totalPrice;
-
-// stock preview
-chairStock.innerText = stock.chairs - chairQty;
-tableStock.innerText = stock.tables - tableQty;
-tentStock.innerText = stock.tent - tentQty;
-}
-
-document.querySelectorAll("input")
-.forEach(input=>{
-input.addEventListener("input", calculateTotal);
-});
-
-// DISPLAY UNAVAILABLE TIME
-dateInput.addEventListener("change",()=>{
-
-scheduleList.innerHTML = "";
-
-let selectedDate = dateInput.value;
-
-let filtered = reservations.filter(r =>
-r.date === selectedDate
-);
-
-if(filtered.length === 0){
-scheduleList.innerHTML = "<p>No reservation yet.</p>";
-return;
-}
-
-filtered.forEach(r=>{
-
-scheduleList.innerHTML += `
-<div class="schedule-item">
-X ${r.start}
-</div>
-`;
-
-});
-
-});
-
-// CHECK TIME CONFLICT
-function hasConflict(date,start,end){
-
-return reservations.some(r =>
-
-r.date === date &&
-start < r.end &&
-end > r.start
-
-);
-
-}
-
-const modal = document.getElementById("paymentModal");
-const closeModal =
-document.getElementById("closeModal");
-
-const receiptUpload =
-document.getElementById("receiptUpload");
-
-const fileName =
-document.getElementById("fileName");
-
-const summary =
-document.getElementById("summary");
-
-const confirmBtn =
-document.getElementById("confirmBtn");
-
-let pendingReservation = null;
-
-reserveBtn.addEventListener("click",()=>{
-
-let date =
-document.getElementById("date").value;
-
-let start =
-document.getElementById("startTime").value;
 
 
-let chairQty =
-parseInt(chairs.value)||0;
 
-let tableQty =
-parseInt(tables.value)||0;
+/* ---------- DATE MODAL & CALENDAR ---------- */
+const openDateStrip = document.getElementById('openDate');
+const dateModal = document.getElementById('dateModal');
 
-let tentQty =
-parseInt(tent.value)||0;
-
-// VALIDATION
-
-if(!date || !start){
-alert("Please select reservation date and time.");
-return;
-}
-
-if(hasConflict(date,start)){
-alert("Time slot unavailable.");
-return;
-}
-
-if(chairQty > stock.chairs){
-alert("Chair stock unavailable");
-return;
-}
-
-if(tableQty > stock.tables){
-alert("Table stock unavailable");
-return;
-}
-
-if(tentQty > stock.tent){
-alert("Tent stock unavailable");
-return;
-}
-
-// SAVE TEMP DATA
-
-pendingReservation = {
-date,
-start,
-chairs:chairQty,
-tables:tableQty,
-tent:tentQty,
-seatCover:seatCover.checked,
-tableCover:tableCover.checked,
-total:total.innerText
+openDateStrip.onclick = ()=> {
+    if(!allInfoFilled()){
+        alert('Please fill in all customer information fields before selecting a date.');
+        return;
+    }
+    dateModal.style.display = 'flex';
+    buildCalendar();
+    renderSelectedDates();
 };
 
-// SUMMARY
+let currentMonth = new Date();
+let selectedDates = new Set(); // "YYYY-MM-DD"
 
-summary.innerHTML = `
-<p><strong>Name:</strong>
-${document.getElementById("name").value}
-</p>
+const calGrid = document.getElementById('calGrid');
+const monthLabel = document.getElementById('monthLabel');
 
-<p><strong>Date:</strong>
-${date}</p>
+document.getElementById('prevMonth').onclick = ()=>{
+    currentMonth.setMonth(currentMonth.getMonth()-1);
+    buildCalendar();
+};
+document.getElementById('nextMonth').onclick = ()=>{
+    currentMonth.setMonth(currentMonth.getMonth()+1);
+    buildCalendar();
+};
 
-<p><strong>Delivery Time:</strong>
-${start}</p>
-
-<p><strong>Chairs:</strong>
-${chairQty}</p>
-
-<p><strong>Tables:</strong>
-${tableQty}</p>
-
-<p><strong>Tent:</strong>
-${tentQty}</p>
-
-<p><strong>Seat Cover:</strong>
-${seatCover.checked ? "Yes" : "No"}</p>
-
-<p><strong>Table Cover:</strong>
-${tableCover.checked ? "Yes" : "No"}</p>
-
-<h2>Total: ₱${total.innerText}</h2>
-`;
-
-modal.classList.add("show");
-
-});
-
-// back button
-
-function goHome(){
-    window.location.href = "Sit&set.html";
+function iso(d){ return d.toISOString().split('T')[0]; }
+function displayDate(isoStr){
+    const d = new Date(isoStr);
+    return d.toLocaleDateString('en-PH',{month:'short',day:'numeric',year:'numeric'});
 }
 
-// FILE NAME
+function buildCalendar(){
+    calGrid.innerHTML='';
+    const y = currentMonth.getFullYear();
+    const m = currentMonth.getMonth();
+    monthLabel.textContent = currentMonth.toLocaleDateString('en-PH',{month:'long',year:'numeric'});
 
-receiptUpload.addEventListener("change",()=>{
+    const first = new Date(y,m,1);
+    const last = new Date(y,m+1,0);
+    const startDay = first.getDay();
+    const todayIso = iso(new Date());
 
-if(receiptUpload.files.length > 0){
+    const dayNames = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    dayNames.forEach(n=>{
+        const el = document.createElement('div');
+        el.textContent = n;
+        el.className='cal-dayname';
+        calGrid.appendChild(el);
+    });
 
-fileName.innerText =
-receiptUpload.files[0].name;
+    for(let i=0;i<startDay;i++){
+        calGrid.appendChild(document.createElement('div'));
+    }
 
+    for(let d=1; d<=last.getDate(); d++){
+        const dateObj = new Date(y,m,d);
+        const id = iso(dateObj);
+        const cell = document.createElement('div');
+        cell.className='cal-cell';
+        cell.textContent=d;
+
+        if(id < todayIso){
+            cell.classList.add('disabled');
+        }else{
+            if(selectedDates.has(id)) cell.classList.add('selected');
+            cell.addEventListener('click',()=>{
+                if(selectedDates.has(id)) selectedDates.delete(id);
+                else selectedDates.add(id);
+                buildCalendar();
+                renderSelectedDates();
+                updateUnavailable();
+            });
+        }
+        calGrid.appendChild(cell);
+    }
 }
 
-});
+const selectedList = document.getElementById('selectedList');
+const dateChips = document.getElementById('dateChips');
 
-// CLOSE MODAL
-
-closeModal.addEventListener("click",()=>{
-
-modal.classList.remove("show");
-
-});
-
-// CONFIRM RESERVATION
-
-confirmBtn.addEventListener("click",()=>{
-
-if(!receiptUpload.files.length){
-
-alert("Please upload receipt.");
-
-return;
+function renderSelectedDates(){
+    const list = Array.from(selectedDates).sort();
+    selectedList.textContent = list.length ? list.map(displayDate).join(', ') : 'None';
+    dateChips.innerHTML='';
+    list.forEach(d=>{
+        const chip = document.createElement('div');
+        chip.className='chip';
+        chip.textContent = displayDate(d);
+        dateChips.appendChild(chip);
+    });
 }
 
-// SAVE RESERVATION
+/* ---------- UNAVAILABLE TIMES (DEMO DATA) ---------- */
+const unavailableBox = document.getElementById('unavailableBox');
+const unavailableData = {
+    "2026-06-03":["09:00","11:00","13:30"],
+    "2026-06-04":["10:15","14:00"],
+    "2026-06-05":["08:45","12:00","16:15"]
+};
 
-reservations.push({
-date: pendingReservation.date,
-start: pendingReservation.start,
-end: pendingReservation.end
+function updateUnavailable(){
+    const list = Array.from(selectedDates).sort();
+    if(!list.length){
+        unavailableBox.textContent='Select a reservation date to see unavailable delivery times.';
+        return;
+    }
+    const d = list[0];
+    const times = unavailableData[d] || [];
+    if(!times.length){
+        unavailableBox.textContent='No unavailable times for '+displayDate(d)+'.';
+    }else{
+        unavailableBox.innerHTML = '<strong>'+displayDate(d)+':</strong> '+
+            times.join(', ')+' are already reserved.';
+    }
+}
+updateUnavailable();
+
+document.getElementById('deliveryTime').addEventListener('change',e=>{
+    const time = e.target.value;
+    const list = Array.from(selectedDates).sort();
+    if(!list.length || !time) return;
+    const d = list[0];
+    const times = unavailableData[d] || [];
+    if(times.includes(time)){
+        alert('That delivery time is already reserved. Please choose a different time.');
+    }
 });
 
-// DEDUCT STOCK
+/* ---------- SUMMARY MODAL FILL ---------- */
+const summaryModal = document.getElementById('summaryModal');
+const reserveBtn   = document.getElementById('btnReserve');
 
-stock.chairs -=
-pendingReservation.chairs;
+reserveBtn.onclick = ()=>{
+    // security checks before opening
+    if(!allInfoFilled()){
+        alert('Please complete all customer information fields first.');
+        return;
+    }
+    if(!hasSelectedDate()){
+        alert('Please select at least one reservation date.');
+        return;
+    }
+    if(!hasItems()){
+        alert('Please select at least one item before reserving.');
+        return;
+    }
 
-stock.tables -=
-pendingReservation.tables;
+    const name  = document.getElementById('fullName').value || '(No name)';
+    const dates = Array.from(selectedDates).sort();
+    const dateText = dates.length ? displayDate(dates[0]) : 'No date selected';
 
-stock.tent -=
-pendingReservation.tent;
+    const opt = document.querySelector('input[name="deliveryOpt"]:checked').value;
+    const t   = document.getElementById('deliveryTime').value || 'N/A';
 
-// UPDATE UI
+    let chairQty = 0, tableQty = 0, tentQty = 0;
+    document.querySelectorAll('.item-card').forEach(card=>{
+        const id  = card.dataset.id;
+        const qty = parseInt(card.querySelector('.qty-input').value || '0',10);
+        if(id==='chair') chairQty = qty;
+        if(id==='table') tableQty = qty;
+        if(id==='tent')  tentQty  = qty;
+    });
 
-calculateTotal();
+    document.getElementById('sName').textContent  = 'Name: ' + name;
+    document.getElementById('sDates').textContent = 'Date: ' + dateText;
+    document.getElementById('sTime').textContent  = 'Time: ' + (opt==='Pickup' ? 'Pick up - ' + t : t);
+    document.getElementById('sChairs').textContent    = 'Chairs: ' + chairQty;
+    document.getElementById('sTables').textContent    = 'Tables: ' + tableQty;
+    document.getElementById('sTents').textContent     = 'Tent: '   + tentQty;
+    document.getElementById('sSeatCover').textContent = 'Seat Cover: No';
+    document.getElementById('sTableCover').textContent= 'Table Cover: No';
+    document.getElementById('sTotal').textContent     = 'Total: ' + totalAmountEl.textContent;
 
-modal.classList.remove("show");
+    summaryModal.style.display='flex';
+};
 
-alert(
-"Reservation successfully submitted!"
-);
+/* ---------- GENERIC MODAL CLOSE ---------- */
+document.querySelectorAll('.modal-close').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+        const id = btn.getAttribute('data-target');
+        if(id) document.getElementById(id).style.display='none';
+    });
+});
 
+document.querySelectorAll('.modal-overlay').forEach(ov=>{
+    ov.addEventListener('click',e=>{
+        if(e.target===ov) ov.style.display='none';
+    });
 });

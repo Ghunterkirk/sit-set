@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Item Management</title>
+<link rel="stylesheet" href="Assets/cssstyle/item.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>Sit&Set</h2>
+        </div>
+
+        <ul>
+            <li><a href="DashB.html">Dashboard</a></li>
+            <li> <a href="payment.html">Payments</a></li>
+            <li> <a href="customerM.html">Customer Management</a></li>
+            <li class="active">Item Management</li>
+            <li> <a href="Reservation.html">Reservation Management</a></li>
+        </ul>
+
+        <div class="settings">
+            Settings
+        </div>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <div class="header">
+            <h1>Item Management</h1>
+
+            <div class="profile">
+                U
+            </div>
+        </div>
+
+        <!-- CARDS -->
+
+        <div class="cards">
+
+            <div class="card">
+                <h2 id="totalItems">53</h2>
+                <p>Total Inventory</p>
+            </div>
+
+            <div class="card">
+                <h2>48</h2>
+                <p>Monoblock Chairs</p>
+            </div>
+
+            <div class="card">
+                <h2>4</h2>
+                <p>Foldable Tables</p>
+            </div>
+
+            <div class="card">
+                <h2>1</h2>
+                <p>Canopy Tent</p>
+            </div>
+
+        </div>
+
+        <!-- ADD ITEM -->
+
+        <div class="toolbar">
+
+            <button id="addBtn">
+                + Add Stock
+            </button>
+
+        </div>
+
+        <!-- TABLE -->
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Item Name</th>
+                        <th>Available Quantity</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="itemTable"></tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- MODAL -->
+
+<div class="modal" id="modal">
+
+    <div class="modal-content">
+
+        <span class="close">&times;</span>
+
+        <h2>Add Stock</h2>
+
+        <select id="itemSelect">
+            <option>Monoblock Chair</option>
+            <option>Foldable Table</option>
+            <option>Canopy Tent</option>
+        </select>
+
+        <input
+            type="number"
+            id="quantityInput"
+            placeholder="Enter Quantity"
+        >
+
+        <button id="saveBtn">
+            Save
+        </button>
+
+    </div>
+
+</div>
+
+<script src="Assets/js/item.js"></script>
+
+</body>
+</html>

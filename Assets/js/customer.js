@@ -1,4 +1,4 @@
-  // Sample customer data – you can replace this with real data from your backend
+
   const customers = [
     {
       id: 1,
@@ -9,33 +9,7 @@
       lastReservation: "2026-06-05 19:30",
       notes: "Prefers window seats."
     },
-    {
-      id: 2,
-      name: "Maria Santos",
-      contact: "0918-222-3333",
-      email: "maria@example.com",
-      totalBookings: 3,
-      lastReservation: "2026-05-29 12:00",
-      notes: "Allergic to peanuts."
-    },
-    {
-      id: 3,
-      name: "ABC Corp.",
-      contact: "+63 2 555 1234",
-      email: "events@abccorp.com",
-      totalBookings: 15,
-      lastReservation: "2026-06-01 18:00",
-      notes: "Corporate client, usually large groups."
-    },
-    {
-      id: 4,
-      name: "Mark Reyes",
-      contact: "0917-555-9999",
-      email: "mark.reyes@example.com",
-      totalBookings: 1,
-      lastReservation: "2026-04-18 20:00",
-      notes: ""
-    }
+   
   ];
 
   const tbody = document.getElementById("customerBody");
@@ -93,3 +67,5 @@
 
   // Initial render
   renderCustomers(customers);
+
+  

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payments - Sit&Set Admin</title>
+<link rel="stylesheet" href="Assets/cssstyle/payment.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2>Sit&Set</h2>
+
+        <ul>
+            <li><a href="DashB.html">Dashboard</a></li>
+            <li class="active">Payments</li>
+            <li><a href="customerM.html">Customer Management</a></li>
+            <li><a href="Item management.html">Item Management</a></li>
+            <li><a href="Reservation.html">Reservation Management</a></li>
+        </ul>
+
+        <div class="settings">
+            Settings
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <div class="header">
+            <h1>Payment Management</h1>
+
+            <div class="profile">
+                U
+            </div>
+        </div>
+
+        <!-- SUMMARY -->
+        <div class="cards">
+
+            <div class="card">
+                <h3>₱0</h3>
+                <p>Total Revenue</p>
+            </div>
+
+            <div class="card">
+                <h3>0</h3>
+                <p>Today's Payments</p>
+            </div>
+
+            <div class="card">
+                <h3>0</h3>
+                <p>Pending</p>
+            </div>
+
+            <div class="card">
+                <h3>0</h3>
+                <p>Completed</p>
+            </div>
+
+        </div>
+
+        <!-- SEARCH -->
+        <div class="toolbar">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search customer..."
+            >
+        </div>
+
+        <!-- TABLE -->
+        <div class="table-container">
+
+            <table id="paymentTable">
+
+                <thead>
+                    <tr>
+                        <th>Invoice</th>
+                        <th>Customer</th>
+                        <th>Reservation</th>
+                        <th>Amount</th>
+                        <th>Method</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tableBody">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- RECEIPT MODAL -->
+
+<div class="modal" id="receiptModal">
+
+    <div class="modal-content">
+
+        <span id="closeModal">&times;</span>
+
+        <h2>Payment Receipt</h2>
+
+        <div id="receiptDetails"></div>
+
+    </div>
+
+</div>
+
+<script src="Assets/js/payment.js"></script>
+
+</body>
+</html>

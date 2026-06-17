@@ -21,7 +21,9 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
         <img src="Assets/Images/sit&set.jpeg" alt="Sit&Set Logo">
     </div>
 
-    <nav>
+    <div class="menu-toggle" id="menuToggle">&#9776;</div>
+
+    <nav id="mainNav">
         <ul>
             <li><a href="Sit&set.html">Reservation</a></li>
             <li><a href="Sit&Setabout.html">About</a></li>
@@ -57,20 +59,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     Sit&Set &nbsp; Where Every Celebration Begins.
 </footer>
 
-<script>
- 
-// Smooth hover animation
-const cards = document.querySelectorAll('.contact-card');
-
-cards.forEach(card => {
-
-    card.addEventListener('mouseenter', () => {
-        card.style.transition = 'all .4s ease';
-    });
-
-});
-
-</script>
+<script src="Assets/js/contact.js"></script>
 
 </body>
 </html>

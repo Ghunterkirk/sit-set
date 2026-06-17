@@ -143,19 +143,51 @@ footer{
     }
 }
 
+.menu-toggle{
+        display:none;
+    }
+
+  /* ========== RESPONSIVE: MOBILE ========== */
+        @media (max-width: 768px){
+
+            header{
+                padding: 15px 20px;
+                position: relative;
+            }
+            /* show burger, hide inline nav */
+            .menu-toggle{
+                 display: block;
+                 color: white;
+                 font-size:30px;
+                 cursor:pointer;
+            }
+            nav{
+               display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #692D2D;
+                z-index: 999;  /* hidden by default, JS toggles it */
+            }
+            nav.show{
+                display: block;
+            }
+             nav{
+                 display:none;
+            }
+             nav ul{
+                flex-direction: column;
+                gap: 20px;
+                padding: 20px;
+                text-align: center;
+            }
+
+        }
+
 /* RESPONSIVE */
 
 @media(max-width:768px){
-
-    header{
-        flex-direction:column;
-        gap:20px;
-        padding:20px;
-    }
-
-    nav ul{
-        gap:25px;
-    }
 
     .contact-section h1{
         font-size:45px;
